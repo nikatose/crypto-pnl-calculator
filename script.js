@@ -4,16 +4,23 @@ function calculate() {
   const amount = Number(document.getElementById("amount").value);
   const fee = Number(document.getElementById("fee").value);
 
-  if (!buyPrice || !sellPrice || !amount) {
-    alert("Please enter buy price, sell price and amount.");
+  const valuesAreFinite = [buyPrice, sellPrice, amount, fee].every(Number.isFinite);
+  const valuesAreValid =
+    buyPrice > 0 &&
+    sellPrice >= 0 &&
+    amount > 0 &&
+    fee >= 0 &&
+    fee <= 100;
+
+  if (!valuesAreFinite || !valuesAreValid) {
+    alert("Enter a buy price above zero, a sell price of zero or more, an amount above zero, and a fee between 0% and 100%.");
     return;
   }
 
   const investment = buyPrice * amount;
-  const grossProfit = (sellPrice - buyPrice) * amount;
-
-  const fees =
-    (investment + sellPrice * amount) * (fee / 100);
+  const sellValue = sellPrice * amount;
+  const grossProfit = sellValue - investment;
+  const fees = (investment + sellValue) * (fee / 100);
 
   const pnl = grossProfit - fees;
   const roi = (pnl / investment) * 100;
