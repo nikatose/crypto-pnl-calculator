@@ -10,7 +10,9 @@ A simple and fast cryptocurrency profit & loss calculator.
 
 - Calculate crypto profit and loss
 - Calculate ROI
-- Include trading fees
+- Include trading fees on both buy and sell values
+- Validate prices, amount, and fee inputs
+- Support a zero sell price and a zero trading fee
 - Responsive design
 - No backend required
 - Runs entirely in the browser
@@ -20,16 +22,12 @@ A simple and fast cryptocurrency profit & loss calculator.
 
 Enter:
 
-1. Buy price
-2. Sell price
-3. Amount of cryptocurrency
-4. Trading fee
+1. Buy price (must be above zero)
+2. Sell price (zero or more)
+3. Amount of cryptocurrency (must be above zero)
+4. Trading fee (0% to 100%, applied to both sides)
 
-The calculator automatically estimates your:
-
-- Investment
-- Profit or Loss
-- ROI
+The calculator estimates your investment, net profit or loss after fees, and ROI.
 
 ## 🛠️ Built With
 
